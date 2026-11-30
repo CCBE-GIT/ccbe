@@ -293,50 +293,56 @@ export default {
       offices: [
         {
           name: "Galle College",
-          address: "No 118, Old Matara Rd, Galle, 80000",
+          address: "No.118, Old Matara Rd, Galle, 80000",
           phone: "+94 91 223 7373",
           phone1: ""
         },
         {
           name: "Ambalangoda College",
-          address: "No 97, New Rd, Ambalangoda, 80300",
+          address: "No.97, New Rd, Ambalangoda, 80300",
           phone: "+94 91 225 2452",
           phone1: ""
         },
         {
           name: "Matara College",
-          address: "No 352, Kumarathunga Mw, Matara, 81000",
+          address: "No.352, Kumarathunga Mw, Matara, 81000",
           phone: "+94 41 205 0200",
           phone1: ""
         },
         {
           name: "Piliyandala College",
-          address: "No 119, Moratuwa Rd, Suwarapola, Piliyandala, 10300",
+          address: "No.119, Moratuwa Rd, Suwarapola, Piliyandala, 10300",
           phone: "+94 11 218 0008",
           phone1: ""
         },
         {
           name: "Horana College",
-          address: "No 149, Graceland Circular Rd, Horana, 12400",
+          address: "No.149, Graceland Circular Rd, Horana, 12400",
           phone: "+94 34 220 5503",
           phone1: ""
         },
         {
           name: "Kalutara College",
-          address: "No 85, Maha Waskaduwa, Waskaduwa, 12580",
+          address: "No.85, Maha Waskaduwa, Waskaduwa, 12580",
           phone: "+94 34 212 1210",
           phone1: ""
         },
         {
           name: "Matugama College",
-          address: "No 57/D, Aluthgama Rd, Matugama, 12100",
+          address: "No.57/D, Aluthgama Rd, Matugama, 12100",
           phone: "+94 34 212 1477",
           phone1: "+94 70 506 0666",
         },
         {
           name: "Beliatta College",
-          address: "Opposite Bus Stand, No 50 Tangalle Rd, Beliatta 82400",
+          address: "Opposite Bus Stand, No.50 Tangalle Rd, Beliatta, 82400",
           phone: "+94 47 225 2175",
+          phone1: "",
+        },
+        {
+          name: "Kandy College",
+          address: "No.395, Near the Hindu Cultural Centre & ODEL Mall Suduhumpola Rd, Kandy, 20023",
+          phone: "+94 81 220 8801",
           phone1: "",
         },
       ],

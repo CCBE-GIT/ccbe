@@ -546,7 +546,7 @@ export default {
       happyStudents: 0,
       qualifiedTeachers: 0,
       yearsInField: 11,
-      branches: 8,
+      branches: 9,
       showAwardPopup: false,
       // Pause state for each marquee
       paused: { awards: false, highlights: false, corevalues: false, testimonials: false },
