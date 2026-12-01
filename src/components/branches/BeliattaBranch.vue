@@ -23,10 +23,10 @@
                         <v-icon class="icon">mdi-phone</v-icon>
                         <a href="tel:047 22 52 17 5">+94 47 225 2175</a> 
                     </p>
-                    <!-- <p>
+                    <p>
                         <v-icon class="icon">mdi-email</v-icon>
-                        <a>matugama@ccbe.lk</a>
-                    </p> -->
+                        <a>beliattaccbe@gmail.com</a>
+                    </p>
                     <p>
                         <a href="https://www.facebook.com/ccbe.ambalangoda" target="_blank" rel="noopener noreferrer">
                             <v-icon class="icon mr-1" color="blue">mdi-facebook</v-icon>

@@ -28,6 +28,8 @@ const HoranaBranch      = () => import(/* webpackChunkName: "branches" */ '../co
 const KalutaraBranch    = () => import(/* webpackChunkName: "branches" */ '../components/branches/KalutaraBranch.vue')
 const MatugamaBranch    = () => import(/* webpackChunkName: "branches" */ '../components/branches/MatugamaBranch.vue')
 const BeliattaBranch    = () => import(/* webpackChunkName: "branches" */ '../components/branches/BeliattaBranch.vue')
+const KandyBranch    = () => import(/* webpackChunkName: "branches" */ '../components/branches/KandyBranch.vue')
+
 
 // ─────────────────────────────────────────────────────────────────────────
 const BASE_URL = 'https://www.ccbe.lk'
@@ -221,6 +223,14 @@ const routes = [
       title: 'CCBE Beliatta Branch',
       description: 'Cambridge College of British English Beliatta — Opposite Bus Stand, No 50 Tangalle Rd, Beliatta 82400. Call: +94 47 225 2175. English courses and Cambridge exam preparation in Beliatta.',
       canonical: `${BASE_URL}/about/beliatta`
+    }
+  },
+    {
+    path: '/about/kandy', name: 'KandyBranch', component: KandyBranch,
+    meta: {
+      title: 'CCBE Kandy Branch',
+      description: 'Cambridge College of British English Kandy — No.395, Near the Hindu Cultural Centre & ODEL Mall, Suduhumpola Rd, Kandy, 20023. Call: +94 81 220 8801. English courses and Cambridge exam preparation in Kandy.',
+      canonical: `${BASE_URL}/about/kandy`
     }
   },
 ]

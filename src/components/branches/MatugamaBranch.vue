@@ -26,7 +26,7 @@
                     </p>
                     <p>
                         <v-icon class="icon">mdi-email</v-icon>
-                        <a>matugama@ccbe.lk</a>
+                        <a>matugamaccbe@gmail.com</a>
                     </p>
                     <p>
                         <a href="https://www.facebook.com/ccbe.ambalangoda" target="_blank" rel="noopener noreferrer">

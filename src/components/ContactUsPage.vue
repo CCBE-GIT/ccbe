@@ -215,7 +215,7 @@ export default {
         { name: "Kalutara College",    address: "No.85, Maha Waskaduwa, Waskaduwa, 12580",              phone: "+94 34 212 1210" },
         { name: "Matugama College",    address: "No.57/D, Aluthgama Rd, Matugama, 12100",               phone: "+94 34 212 1477" },
         { name: "Beliatta College",    address: "Opposite Bus Stand, No.50 Tangalle Rd, Beliatta, 82400",phone: "+94 47 225 2175" }, 
-        { name: "Kandy College",    address: "No.395, Near the Hindu Cultural Centre & ODEL Mall Suduhumpola Rd, Kandy, 20023",phone: "+94 81 220 8801" },  
+        { name: "Kandy College",    address: "No.395, Near the Hindu Cultural Centre & ODEL Mall, Suduhumpola Rd, Kandy, 20023",phone: "+94 81 220 8801" },  
       ],
       selectedOffice: null,
     };

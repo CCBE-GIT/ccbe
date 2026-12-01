@@ -341,7 +341,7 @@ export default {
         },
         {
           name: "Kandy College",
-          address: "No.395, Near the Hindu Cultural Centre & ODEL Mall Suduhumpola Rd, Kandy, 20023",
+          address: "No.395, Near the Hindu Cultural Centre & ODEL Mall, Suduhumpola Rd, Kandy, 20023",
           phone: "+94 81 220 8801",
           phone1: "",
         },
