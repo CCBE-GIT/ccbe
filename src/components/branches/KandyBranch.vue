@@ -128,7 +128,7 @@
         },
         methods: {
             openGoogleMaps() {
-                window.open('https://www.google.com/maps/place/Cambridge+College+of+British+English+-+Kandy+Branch/@7.2856312,80.6233406,17z/data=!3m1!4b1!4m6!3m5!1s0x3ae3691cc6fadadf:0x256c3460aed9d52f!8m2!3d7.2856312!4d80.6259155!16s%2Fg%2F11p19qqnrj?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D', '_blank');
+                window.open('https://maps.app.goo.gl/SPGuec8QmwG3jCbD7', '_blank');
             },
         },
     };

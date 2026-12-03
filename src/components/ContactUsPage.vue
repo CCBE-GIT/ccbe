@@ -141,6 +141,15 @@
             <span class="point-tooltip">Beliatta College</span>
           </div>
 
+          <!-- Kandy -->
+          <div
+            class="point"
+            :style="{ top: '54%', left: '46%' }"
+            @click="navigateTo('/about/kandy')"
+          >
+            <span class="point-tooltip">Kandy College</span>
+          </div>
+
         </div>
       </div>
 
@@ -205,7 +214,7 @@ export default {
   data() {
     return {
       logo: require('@/assets/Logo.png'),
-      branchNetworkImage: require('@/assets/Branch_Network2.png'),
+      branchNetworkImage: require('@/assets/Branch_Network3.png'),
       offices: [
         { name: "Galle College",       address: "No.118, Old Matara Rd, Galle, 80000",                  phone: "+94 91 223 7373" },
         { name: "Ambalangoda College", address: "No.97, New Rd, Ambalangoda, 80300",                    phone: "+94 91 225 2452" },

@@ -188,6 +188,17 @@
       </span>
     </div>
 
+        <!-- Kandy -->
+    <div
+      class="point"
+      :style="{ top: '54%', left: '46%' }"
+      @click="navigateTo('/about/kandy')"
+    >
+      <span class="point-tooltip">
+        kandy College
+      </span>
+    </div>
+
   </div>
         </div>
 
@@ -289,7 +300,7 @@ export default {
   data() {
     return {
       logo: require('@/assets/Logo.png'),
-      branchImage: require('@/assets/Branch_Network2.png'),
+      branchImage: require('@/assets/Branch_Network3.png'),
       offices: [
         {
           name: "Galle College",
