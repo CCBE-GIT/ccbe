@@ -115,6 +115,9 @@ export default {
                 "Kalutara College",
                 "Matara College",
                 "Piliyandala College",
+                "Matugama College",
+                "Beliatta College",
+                "Kandy College",
             ], // Subcategories for Courses
             subCategoryDetails: {
                 "Our Branches": `
@@ -125,6 +128,9 @@ export default {
               <li class="branch-item"><strong>Kalutara Branch</strong><br />No 85, Maha Waskaduwa, 12580</li>
               <li class="branch-item"><strong>Matara Branch</strong><br />No: 352,Kumarathunga Mawatha,Matara,81000</li>
               <li class="branch-item"><strong>Piliyandala Branch</strong><br />No: 119 ,Moratuwa Road,Piliyandala,10300</li>
+              <li class="branch-item"><strong>Matugama College</strong><br />No.57/D, Aluthgama Rd, Matugama, 12100</li>
+              <li class="branch-item"><strong>Beliatta College</strong><br />Opposite Bus Stand, No.50 Tangalle Rd, Beliatta, 82400</li>
+              <li class="branch-item"><strong>Kandy College</strong><br />No.395, Near the Hindu Cultural Centre & ODEL Mall, Suduhumpola Rd, Kandy, 20023</li>
             </ul>
           `,
                 "Our Certification": `
@@ -159,8 +165,7 @@ export default {
               <strong>Ambalangoda College</strong><br />
               Address: 123 Main Street, Ambalangoda<br />
               Email: <a href="mailto:ambalangodaccbe@gmail.com">ambalangodaccbe@gmail.com</a><br />
-              WhatsApp: <a href="https://wa.me/+94707997501" target="_blank">+94707997501</a><br />
-              Landline: 091 2 252 452
+              Landline: +94 91 225 2452
             </div>
           `,
                 "Galle College": `
@@ -168,8 +173,7 @@ export default {
               <strong>Galle College</strong><br />
               Address: 456 High Street, Galle<br />
               Email: <a href="mailto:galleccbe@gmail.com">galleccbe@gmail.com</a><br />
-              WhatsApp: <a href="https://wa.me/+94705725666" target="_blank">+94705725666</a><br />
-              Landline: 091 22 37 37 3
+              Landline: +94 91 223 7373
             </div>
           `,
                 "Horana College": `
@@ -177,8 +181,7 @@ export default {
               <strong>Horana College</strong><br />
               Address: No: 149 Graceland, Circular Road, Horana, 12400<br />
               Email: <a href="mailto:horanaccbe@gmail.com">horanaccbe@gmail.com</a><br />
-              WhatsApp: <a href="https://wa.me/+94707997512" target="_blank">+94707997512</a><br />
-              Landline: 034 2 205 503
+              Landline: +94 34 220 5503
             </div>
           `,
 
@@ -187,28 +190,49 @@ export default {
               <strong>Kalutara College</strong><br />
               Address: No 85, Maha Waskaduwa, 12580<br />
               Email: <a href="mailto:kalutaraccbe@gmail.com">kalutaraccbe@gmail.com</a><br />
-              WhatsApp: <a href="https://wa.me/+94711715666" target="_blank">+94 71 171 5666</a><br />
-              Landline: 0342 121 210
+              Landline: +94 34 212 1210
             </div>
           `,
-                "Matara College": `
+            "Matara College": `
             <div>
               <strong>Matara College</strong><br />
               Address: No: 352, Kumarathunga Mawatha, Matara, 81000<br />
               Email: <a href="mailto:mataraccbe@gmail.com">mataraccbe@gmail.com</a><br />
-              WhatsApp: <a href="https://wa.me/+94707997506" target="_blank">+94707997506</a><br />
-              Landline: 041 20 50 200
+              Landline: +94 41 205 0200
             </div>
           `,
-                "Piliyandala College": `
+            "Piliyandala College": `
             <div>
               <strong>Piliyandala College</strong><br />
               Address: No: 119, Moratuwa Road, Piliyandala, 10300<br />
               Email: <a href="mailto:piliyandalaccbe@gmail.com">piliyandalaccbe@gmail.com</a><br />
-              WhatsApp: <a href="https://wa.me/+94705834666" target="_blank">+94705834666</a><br />
-              Landline: 011 2 180 008
+              Landline: +94 11 218 0008
             </div>
-          `
+            `,
+            "Matugama College": `
+            <div>
+              <strong>Matugama College</strong><br />
+              Address: No.57/D, Aluthgama Rd, Matugama, 12100<br />
+              Email: <a href="mailto:matugamaccbe@gmail.com">matugamaccbe@gmail.com</a><br />
+              Landline: +94 34 212 1477
+            </div>
+            `,
+            "Beliatta College": `
+            <div>
+              <strong>Beliatta College</strong><br />
+              Address: Opposite Bus Stand, No.50 Tangalle Rd, Beliatta, 82400<br />
+              Email: <a href="mailto:beliattaccbe@gmail.com">beliattaccbe@gmail.com</a><br />
+              Landline: +94 47 225 2175
+            </div>
+            `,
+            "Kandy College": `
+            <div>
+              <strong>Kandy College</strong><br />
+              Address: No.395, Near the Hindu Cultural Centre & ODEL Mall, Suduhumpola Rd, Kandy, 20023<br />
+              Email: <a href="mailto:kandyccbe@gmail.com">kandyccbe@gmail.com</a><br />
+              Landline: +94 81 220 8801
+            </div>
+            `,
             },
 
             selectedCategory: null,
