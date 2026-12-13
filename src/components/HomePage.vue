@@ -567,6 +567,16 @@ export default {
       // Newest first. Add `link` for a video or article (shown as "Watch here" in the popup).
       allItems: [
         {
+          src: "https://ik.imagekit.io/u3wbiya66/News&Events/ccbe_kandy_social_post_1080x1080.jpg",
+          title: "CCBE Kandy - 9th Branch Opening",
+          subtitle: "Bringing World-Class English Education to the Hill Capital",
+          description: "CCBE opens its 9th branch in Kandy, bringing trusted Cambridge English programmes and a student-centric learning environment closer to the Central Province.",
+          year: "2026",
+          category: "Milestone",
+          organization: "CCBE",
+          type: "Milestone",
+        },
+        {
           src: "https://ik.imagekit.io/kp5tixhur/BestWeb%202026/0-1.jpg",
           title: "BestWeb.LK 2026 Awards Ceremony",
           subtitle: "CCBE’s Educational Excellence | BestWeb.LK 2026",

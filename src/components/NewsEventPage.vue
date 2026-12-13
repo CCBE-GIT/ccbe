@@ -154,7 +154,14 @@ export default {
 
       // Array of card data
       cards: [
-              {
+        {
+          image: "https://ik.imagekit.io/u3wbiya66/News&Events/ccbe_kandy_social_post_1080x1080.jpg",
+          title: "CCBE Kandy - 9th Branch Grand Opening",
+          subtitle: "Bringing World-Class English Education to the Hill Capital",
+          content: "Cambridge College of British English proudly opens its 9th branch in Kandy, marking another milestone in our journey of making quality English education accessible to more learners across Sri Lanka. \n\nThe new Kandy branch brings the same trusted Cambridge English programmes, experienced lecturers, and student-centric classroom environment that CCBE is known for, now closer to the students and families of the Central Province. \n\nWe extend our heartfelt thanks to our staff, students, parents, and well-wishers whose support made this new chapter possible. Together, we continue to grow stronger as one Cambrian family.",
+          show: false,
+        },
+        {
           image: "https://ik.imagekit.io/kp5tixhur/CCBE%20-%20Cover%20Song/Cover3.jpeg",
           title: "♪ පැන මඩ කඩිති | Official Cover Song by CCBE Students",
           subtitle: "Teachers’ Day Special Gift from CCBE 2026",
