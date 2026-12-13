@@ -288,6 +288,36 @@
 
 
 
+  <!-- PROGRAMMES -->
+  <section id="programmes-section" class="pg-section" aria-labelledby="programmes-heading">
+    <div class="pg-head">
+      <h2 id="programmes-heading" class="pg-title" data-aos="fade-up" data-aos-duration="1500">
+        Our <span class="pg-title-accent">Programmes</span>
+      </h2>
+      <span class="pg-rule" aria-hidden="true"></span>
+      <p class="pg-sub" data-aos="fade-up" data-aos-duration="1500">
+        Internationally recognised English pathways for every age and goal, from first words to university and career.
+      </p>
+    </div>
+
+    <div class="pg-grid">
+      <article
+        v-for="(p, i) in programmes"
+        :key="'pg' + i"
+        class="pg-card"
+        data-aos="fade-up"
+        :data-aos-delay="i * 100"
+        data-aos-duration="1000"
+      >
+        <span class="pg-icon" aria-hidden="true">{{ p.icon }}</span>
+        <span class="pg-tag">{{ p.tag }}</span>
+        <h3 class="pg-card-title">{{ p.title }}</h3>
+        <p class="pg-card-levels">{{ p.levels }}</p>
+        <p class="pg-card-desc">{{ p.description }}</p>
+      </article>
+    </div>
+  </section>
+
   <!-- TWO MARQUEES: 1. Awards & Recognitions  2. Highlights -->
   <section
     v-for="sec in marqueeSections"
@@ -517,6 +547,117 @@
       </div>
     </div>
   </section>
+
+  <!-- FINAL CALL TO ACTION -->
+  <section class="cta-band" aria-labelledby="cta-heading">
+    <div class="cta-inner" data-aos="zoom-in" data-aos-duration="1500">
+      <h2 id="cta-heading" class="cta-title">
+        Ready to start your <span class="cta-accent">English journey?</span>
+      </h2>
+      <p class="cta-text">
+        Join thousands of Cambrians across 9 branches and learn with Cambridge-authorised teachers.
+      </p>
+      <div class="cta-buttons">
+        <a href="/contact" class="cta-btn cta-btn-primary">Enrol Today</a>
+        <a href="/news" class="cta-btn cta-btn-ghost">See What's New</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESSIBILITY: visually impaired tools -->
+  <div class="va-wrap" @keydown.esc="vaOpen = false">
+    <div
+      v-if="vaOpen"
+      id="va-panel"
+      class="va-panel"
+      role="dialog"
+      aria-label="Accessibility tools for visually impaired visitors"
+    >
+      <div class="va-panel-head">
+        <span class="va-panel-title">Accessibility</span>
+        <button type="button" class="va-close" aria-label="Close accessibility tools" @click="vaOpen = false">
+          &times;
+        </button>
+      </div>
+
+      <p v-if="!vaSupported" class="va-note">
+        Read aloud is not supported in this browser. Please try Chrome, Edge or Safari.
+      </p>
+
+      <div class="va-group">
+        <p class="va-label">Read aloud</p>
+        <div class="va-row">
+          <button type="button" class="va-btn va-btn-main" :disabled="!vaSupported" @click="vaReadPage">
+            Read page
+          </button>
+          <button
+            type="button"
+            class="va-btn"
+            :disabled="!vaSpeaking"
+            @click="vaPauseResume"
+          >
+            {{ vaPaused ? "Resume" : "Pause" }}
+          </button>
+          <button type="button" class="va-btn" :disabled="!vaSpeaking" @click="vaStop">Stop</button>
+        </div>
+        <button type="button" class="va-btn va-btn-wide" :disabled="!vaSupported" @click="vaReadSelection">
+          Read selected text
+        </button>
+        <label class="va-speed" for="va-rate">
+          Speed: {{ vaRate.toFixed(1) }}x
+          <input id="va-rate" type="range" min="0.6" max="1.6" step="0.1" v-model.number="vaRate" />
+        </label>
+      </div>
+
+      <div class="va-group">
+        <p class="va-label">Display</p>
+        <button
+          type="button"
+          class="va-toggle"
+          :class="{ 'is-on': vaContrast }"
+          :aria-pressed="vaContrast"
+          @click="vaContrast = !vaContrast; vaApply()"
+        >
+          <span>High contrast</span><i class="va-switch" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="va-toggle"
+          :class="{ 'is-on': vaLarge }"
+          :aria-pressed="vaLarge"
+          @click="vaLarge = !vaLarge; vaApply()"
+        >
+          <span>Larger text</span><i class="va-switch" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="va-toggle"
+          :class="{ 'is-on': vaLinks }"
+          :aria-pressed="vaLinks"
+          @click="vaLinks = !vaLinks; vaApply()"
+        >
+          <span>Highlight links and buttons</span><i class="va-switch" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <button type="button" class="va-reset" @click="vaReset">Reset all</button>
+    </div>
+
+    <button
+      type="button"
+      class="va-fab"
+      :class="{ 'is-open': vaOpen }"
+      :aria-expanded="vaOpen"
+      aria-controls="va-panel"
+      aria-label="Open accessibility tools for visually impaired visitors"
+      title="Accessibility"
+      @click="vaOpen = !vaOpen"
+    >
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M12 5c-5 0-9 4.2-10.4 6.4a1.2 1.2 0 0 0 0 1.2C3 14.8 7 19 12 19s9-4.2 10.4-6.4a1.2 1.2 0 0 0 0-1.2C21 9.2 17 5 12 5zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+      </svg>
+    </button>
+  </div>
 
   <ArrowButton></ArrowButton>
   <ChatBot></ChatBot>
@@ -1008,6 +1149,53 @@ export default {
           description: "We prioritize the safety and well-being of our students through the implementation of robust child safeguarding processes, a staff trained in first aid, and stringent fire safety measures to create a secure learning environment.",
         },
       ],
+      // Programmes shown in the "Our Programmes" section
+      programmes: [
+        {
+          icon: "🧒",
+          tag: "Ages 5+",
+          title: "Cambridge Young Learners",
+          levels: "Pre A1 Starters · A1 Movers · A2 Flyers",
+          description: "Fun, activity-based classes that build early confidence in all four language skills.",
+        },
+        {
+          icon: "🎓",
+          tag: "Cambridge English",
+          title: "Cambridge English Qualifications",
+          levels: "A2 Key · B1 Preliminary · B2 First · C1 Advanced · C2 Proficiency",
+          description: "Step-by-step preparation for the world's leading English certificates.",
+        },
+        {
+          icon: "🌍",
+          tag: "Study & Migration",
+          title: "IELTS Fast Track",
+          levels: "Academic & General Training",
+          description: "Focused coaching and practice exams to help you reach the band score you need.",
+        },
+        {
+          icon: "💻",
+          tag: "Authorised Centre",
+          title: "Cambridge Linguaskill",
+          levels: "Quick online English test",
+          description: "Fast, flexible English assessment for study and work, taken at an authorised centre.",
+        },
+        {
+          icon: "🗣️",
+          tag: "Speaking & Listening",
+          title: "Trinity GESE",
+          levels: "Graded Examinations in Spoken English",
+          description: "Build real-world speaking confidence with an authorised Trinity preparation centre.",
+        },
+      ],
+      // Accessibility tools for visually impaired visitors
+      vaOpen: false,
+      vaSupported: typeof window !== "undefined" && "speechSynthesis" in window,
+      vaSpeaking: false,
+      vaPaused: false,
+      vaRate: 1,
+      vaContrast: false,
+      vaLarge: false,
+      vaLinks: false,
       logo: require("@/assets/Logo.png"),
     };
   },
@@ -1093,9 +1281,12 @@ export default {
     observer.observe(this.$refs.statsSection);
 
     this.startSnow();
+    this.vaRestore();
   },
   beforeUnmount() {
     if (this.snowStop) this.snowStop();
+    if (this.vaSupported) window.speechSynthesis.cancel();
+    document.documentElement.classList.remove("va-contrast", "va-large", "va-links");
   },
   methods: {
     // Snowfall over the hero section (canvas, no inline styles, so CSP-safe)
@@ -1213,6 +1404,104 @@ export default {
         cancelAnimationFrame(raf);
         ro.disconnect();
       };
+    },
+    // ===== Accessibility tools =====
+    vaApply() {
+      const root = document.documentElement;
+      root.classList.toggle("va-contrast", this.vaContrast);
+      root.classList.toggle("va-large", this.vaLarge);
+      root.classList.toggle("va-links", this.vaLinks);
+      try {
+        localStorage.setItem(
+          "ccbe-va",
+          JSON.stringify({ c: this.vaContrast, l: this.vaLarge, k: this.vaLinks, r: this.vaRate })
+        );
+      } catch (e) {
+        /* storage may be unavailable */
+      }
+    },
+    vaRestore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("ccbe-va") || "null");
+        if (saved) {
+          this.vaContrast = !!saved.c;
+          this.vaLarge = !!saved.l;
+          this.vaLinks = !!saved.k;
+          if (saved.r) this.vaRate = Number(saved.r) || 1;
+        }
+      } catch (e) {
+        /* ignore */
+      }
+      this.vaApply();
+    },
+    vaReset() {
+      this.vaStop();
+      this.vaContrast = false;
+      this.vaLarge = false;
+      this.vaLinks = false;
+      this.vaRate = 1;
+      this.vaApply();
+    },
+    vaPageTexts() {
+      const sel = "h1, h2, h3, p, .hm-card-title, .hm-value-title, .hm-quote-text";
+      const out = [];
+      document.querySelectorAll(sel).forEach((el) => {
+        if (el.closest('[aria-hidden="true"], .va-wrap')) return;
+        const t = (el.innerText || "").replace(/\s+/g, " ").trim();
+        if (t) out.push(t);
+      });
+      return out;
+    },
+    vaSpeak(list) {
+      if (!this.vaSupported) return;
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      // Short sentences keep long text from being cut off by some browsers
+      const chunks = [];
+      list.forEach((t) => {
+        (t.match(/[^.!?]+[.!?]*\s*/g) || [t]).forEach((s) => {
+          if (s.trim()) chunks.push(s.trim());
+        });
+      });
+      if (!chunks.length) return;
+      this.vaSpeaking = true;
+      this.vaPaused = false;
+      chunks.forEach((s, idx) => {
+        const u = new SpeechSynthesisUtterance(s);
+        u.lang = "en-GB";
+        u.rate = this.vaRate;
+        if (idx === chunks.length - 1) {
+          u.onend = () => {
+            this.vaSpeaking = false;
+            this.vaPaused = false;
+          };
+        }
+        synth.speak(u);
+      });
+    },
+    vaReadPage() {
+      this.vaApply(); // saves the chosen speed too
+      this.vaSpeak(this.vaPageTexts());
+    },
+    vaReadSelection() {
+      const text = (window.getSelection && window.getSelection().toString().trim()) || "";
+      this.vaApply();
+      this.vaSpeak(text ? [text] : ["Please select some text on the page first."]);
+    },
+    vaPauseResume() {
+      const synth = window.speechSynthesis;
+      if (this.vaPaused) {
+        synth.resume();
+        this.vaPaused = false;
+      } else {
+        synth.pause();
+        this.vaPaused = true;
+      }
+    },
+    vaStop() {
+      if (this.vaSupported) window.speechSynthesis.cancel();
+      this.vaSpeaking = false;
+      this.vaPaused = false;
     },
     closeAwardPopup() {
       this.showAwardPopup = false;
@@ -1855,6 +2144,22 @@ export default {
     padding: 22px 8px 16px;
     border-radius: 16px;
   }
+}
+
+/* Accessibility display modes (toggled from the accessibility button) */
+html.va-large {
+  font-size: 120%;
+}
+html.va-contrast {
+  filter: contrast(1.4) saturate(1.15);
+}
+html.va-links a,
+html.va-links button {
+  outline: 3px solid #fbb700;
+  outline-offset: 2px;
+}
+html.va-links a {
+  text-decoration: underline !important;
 }
 
 /* Award Popup Styles */
@@ -2627,6 +2932,447 @@ export default {
   .hm-value:hover,
   .hm-value:hover .hm-value-photo img,
   .hm-btn:hover {
+    transform: none;
+  }
+}
+
+/* ===== Programmes ===== */
+.pg-section {
+  position: relative;
+  padding: 72px 0 64px;
+  background: #ffffff;
+}
+.pg-head {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+  padding: 0 max(20px, 4vw);
+  text-align: center;
+  box-sizing: border-box;
+}
+.pg-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #111111;
+}
+.pg-title-accent {
+  color: #ff5f15;
+}
+.pg-rule {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 14px auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fbb700, #ff5f15);
+}
+.pg-sub {
+  max-width: 58ch;
+  margin: 14px auto 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #555555;
+}
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 max(20px, 4vw);
+  box-sizing: border-box;
+}
+.pg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 22px 24px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 1px solid #f6e4b0;
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.07);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.pg-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #fbb700, #ff5f15);
+}
+.pg-card:hover {
+  transform: translateY(-8px);
+  border-color: #ff5f15;
+  box-shadow: 0 18px 36px rgba(255, 95, 21, 0.2);
+}
+.pg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.7rem;
+  background: #fff3d6;
+  border-radius: 16px;
+}
+.pg-tag {
+  align-self: flex-start;
+  padding: 3px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #111111;
+  background: #fbb700;
+  border-radius: 999px;
+}
+.pg-card-title {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #111111;
+}
+.pg-card-levels {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #b4561c;
+}
+.pg-card-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #555555;
+}
+
+/* Programmes: stay on one line, scroll sideways on smaller screens */
+@media (max-width: 1100px) {
+  .pg-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 260px;
+    overflow-x: auto;
+    padding-top: 12px;
+    padding-bottom: 20px;
+    scroll-snap-type: x proximity;
+  }
+  .pg-card {
+    scroll-snap-align: start;
+  }
+}
+
+/* ===== Final call to action ===== */
+.cta-band {
+  padding: 64px max(20px, 4vw);
+  background: linear-gradient(135deg, #111111 0%, #2a2a2a 100%);
+}
+.cta-inner {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 44px 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(251, 183, 0, 0.45);
+  border-radius: 28px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+}
+.cta-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+.cta-accent {
+  color: #fbb700;
+}
+.cta-text {
+  max-width: 52ch;
+  margin: 0 auto 26px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.cta-btn {
+  display: inline-block;
+  padding: 13px 32px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+}
+.cta-btn:focus-visible {
+  outline: 3px solid #ff5f15;
+  outline-offset: 3px;
+}
+.cta-btn-primary {
+  color: #111111;
+  background: #fbb700;
+  box-shadow: 0 8px 20px rgba(251, 183, 0, 0.4);
+}
+.cta-btn-primary:hover {
+  color: #ffffff;
+  background: #ff5f15;
+}
+.cta-btn-ghost {
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+.cta-btn-ghost:hover {
+  color: #111111;
+  background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-card,
+  .cta-btn {
+    transition: none;
+  }
+  .pg-card:hover,
+  .cta-btn:hover {
+    transform: none;
+  }
+}
+
+/* ===== Accessibility button and panel ===== */
+.va-wrap {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 1000;
+}
+.va-fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  color: #ff5f15;
+  background: #ffffff;
+  border: 3px solid #ff5f15;
+  border-radius: 50%;
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.25);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.va-fab:hover,
+.va-fab.is-open {
+  color: #ffffff;
+  background: #ff5f15;
+  transform: scale(1.06);
+}
+.va-fab:focus-visible,
+.va-btn:focus-visible,
+.va-toggle:focus-visible,
+.va-close:focus-visible,
+.va-reset:focus-visible {
+  outline: 3px solid #fbb700;
+  outline-offset: 3px;
+}
+.va-panel {
+  position: absolute;
+  left: 0;
+  bottom: 70px;
+  width: 310px;
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  padding: 16px;
+  overflow-y: auto;
+  color: #ffffff;
+  background: linear-gradient(180deg, #111111 0%, #1d1d1d 100%);
+  border: 1px solid rgba(251, 183, 0, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+.va-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.va-panel-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fbb700;
+}
+.va-close {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  line-height: 1;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.va-close:hover {
+  background: #ff5f15;
+}
+.va-note {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: #ffd9c7;
+}
+.va-group {
+  margin-bottom: 14px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+}
+.va-label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+.va-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.va-btn {
+  flex: 1;
+  padding: 9px 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.va-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #111111;
+}
+.va-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.va-btn-main {
+  color: #111111;
+  background: #fbb700;
+}
+.va-btn-main:hover:not(:disabled) {
+  background: #ff5f15;
+  color: #ffffff;
+}
+.va-btn-wide {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.va-speed {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+.va-speed input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  accent-color: #fbb700;
+}
+.va-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.va-toggle:last-child {
+  margin-bottom: 0;
+}
+.va-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 22px;
+  margin-left: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  transition: background-color 0.25s ease;
+}
+.va-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+.va-toggle.is-on .va-switch {
+  background: #ff5f15;
+}
+.va-toggle.is-on .va-switch::after {
+  transform: translateX(18px);
+}
+.va-reset {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #111111;
+  background: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.va-reset:hover {
+  background: #fbb700;
+}
+
+@media (max-width: 480px) {
+  .va-wrap {
+    left: 14px;
+  }
+  .va-panel {
+    width: calc(100vw - 28px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .va-fab,
+  .va-btn,
+  .va-switch,
+  .va-switch::after {
+    transition: none;
+  }
+  .va-fab:hover,
+  .va-fab.is-open {
     transform: none;
   }
 }
