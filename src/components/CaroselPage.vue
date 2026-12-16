@@ -121,6 +121,15 @@ export default {
           features: ['Multiple British Council Awards', 'Platinum Category Recognition', 'Regional Excellence Awards']
         },
         {
+          src: 'https://ik.imagekit.io/kp5tixhur/CCBE%20-%20Carosel/Cambridge%20English%20Awards_%20Top%20Achievers.png',
+          pos: 'center',
+          tab: 'STUDENT ACHIEVEMENTS',
+          title: 'CELEBRATING EXCELLENCE',
+          subtitle: 'Recognising outstanding achievements, dedication and the remarkable success of our students.',
+          category: 'Student Awards – Celebrating Excellence',
+          features: ['Outstanding Achievements', 'Excellence in English', 'Inspiring Future Leaders']
+        },
+        {
           src: 'https://ik.imagekit.io/u3wbiya66/2.jpg?updatedAt=1737779121377',
           pos: 'center',
           tab: 'Learning Environment',
