@@ -21,7 +21,6 @@
           <div class="info-body">
             <h3 class="info-title">Call Us</h3>
             <p><a href="tel:+94713999666" class="info-link">+94 71 399 9666</a> (Hot Line)</p>
-            <p><a href="tel:+94713999666" class="info-link">+94 91 223 7373</a> (Galle College)</p>
           </div>
         </div>
         <div class="contact-info-card">
