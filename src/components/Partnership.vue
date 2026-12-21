@@ -5,7 +5,7 @@
     <!-- HERO: logo board -->
     <section class="pt-hero" aria-labelledby="pt-heading">
       <div class="pt-hero-text">
-        <h1 id="pt-heading" class="pt-title">Our Partnerships</h1>
+        <h1 id="pt-heading" class="pt-title">Our Partnerships & Accreditations</h1>
         <p class="pt-lead">
           The organisations behind the exams, qualifications and recognition
           that CCBE students work towards. Choose a logo to learn more.
@@ -13,7 +13,7 @@
       </div>
 
       <ul class="pt-board">
-        <li v-for="p in partners" :key="p.id">
+        <li v-for="p in partners" v-show="p.logo" :key="p.id">
           <button
             type="button"
             class="pt-tile"
@@ -51,7 +51,7 @@
         class="pt-row"
         :class="'is-' + p.id"
       >
-        <div class="pt-plate">
+        <div v-show="p.logo" class="pt-plate">
           <img :src="p.logo" :alt="p.name + ' logo'" loading="lazy" />
         </div>
         <div class="pt-info">
@@ -156,6 +156,26 @@ export default {
       // Add a new partner by adding one object here
       partners: [
         {
+          id: "british-council",
+          about: "The UK's international organisation for cultural relations and educational opportunities.",
+          name: "British Council",
+          logo: require("@/assets/partners/BC.png"),
+          role: "Platinum Category Recognition",
+          description:
+            "CCBE received British Council Platinum Category recognition in 2025 and again in 2026.",
+          points: ["Gold Category, 2024", "Platinum Category, 2025 and 2026"],
+        },
+        {
+          id: "cambridge-school",
+          about: "A school using Cambridge English exams and materials to support teaching and learning.",
+          name: "Cambridge English School",
+          logo: require("@/assets/partners/CES.png"),
+          role: "Using Cambridge English exams & materials",
+          description:
+            "Our students learn with Cambridge English materials and work towards Cambridge English exams.",
+          points: ["Cambridge English materials", "Cambridge English exams"],
+        },
+        {
           id: "cambridge",
           about: "A department of the University of Cambridge that produces English learning materials and Cambridge English exams.",
           name: "Cambridge University Press & Assessment",
@@ -189,7 +209,7 @@ export default {
           id: "lcme",
           about: "London College of Music Examinations is an exam board whose subjects include music, drama and communication.",
           name: "LCME",
-          logo: require("@/assets/partners/lcme.jpg"),
+          logo: require("@/assets/partners/lcme1.jpg"),
           role: "LCME Approved Test Centre",
           description:
             "CCBE is officially accepted as an LCME Approved Test Centre.",
@@ -199,8 +219,8 @@ export default {
           id: "tvec",
           about: "Established under Act No. 20 of 1990, it guides policy and quality in Sri Lanka's tertiary and vocational education.",
           name: "Tertiary and Vocational Education Commission",
-          logo: require("@/assets/partners/TVEC.png"),
-          role: "TVEC Sri Lanka",
+          //logo: require("@/assets/partners/TVEC.png"),
+          role: "TVEC Approved - Sri Lanka",
           description:
             "TVEC is the Sri Lankan commission for the tertiary and vocational education sector.",
           points: ["National education body", "Sri Lanka"],
@@ -250,7 +270,7 @@ export default {
   flex-wrap: wrap;
   justify-content: center;
   gap: 18px;
-  max-width: 1200px;
+  max-width: 920px;
   margin: 0 auto !important;
 }
 .pt-board li { flex: 0 1 210px; }
@@ -280,11 +300,13 @@ export default {
   scroll-margin-top: 130px;
 }
 .pt-row:nth-child(even) .pt-plate { order: 2; }
+.pt-row.is-british-council { --tone: #004080; }
+.pt-row.is-cambridge-school { --tone: #8a7743; }
 .pt-row.is-cambridge { --tone: #b3161d; }
 .pt-row.is-linguaskill { --tone: #f5a800; }
 .pt-row.is-trinity { --tone: #4a0d42; }
 .pt-row.is-lcme { --tone: #023b69; }
-.pt-row.is-tvec { --tone: #223a9e; }
+.pt-row.is-tvec { --tone: #223a9e; grid-template-columns: 1fr; }
 .pt-plate {
   display: flex;
   align-items: center;
