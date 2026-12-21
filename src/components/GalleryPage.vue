@@ -507,6 +507,36 @@ export default {
       ],
 
       groups: [
+      {
+          groupKey: 'ccbe-kandy',
+          groupLabel: "CCBE KANDY – GRAND OPENING CEREMONY",
+          categoryKey: 'events',
+          categoryLabel: 'Events',
+          year: '2026',
+          icon: 'mdi-storefront-outline',
+          items: [
+            { id: 1101, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy0.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1102, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy1.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1103, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy4.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1104, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy16.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1105, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy13.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1106, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy2.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1107, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy5.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1108, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy3.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1109, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy17.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1110, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy19.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1111, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy20.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1112, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy9.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1113, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy7.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1114, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy24.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1115, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy15.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1116, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy21.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1117, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy18.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1118, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy21.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1119, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy10.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+            { id: 1120, src: 'https://ik.imagekit.io/kp5tixhur/Kandy%20branch/kandy22.jpg', title: "CCBE KANDY – GRAND OPENING CEREMONY", category: 'Events', year: 'Dec 2026' },
+          ]
+        },
         {
           groupKey: 'fit-to-fight2026',
           groupLabel: "CAMBRIANS  FIT TO FIGHT 2026",
