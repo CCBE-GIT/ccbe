@@ -63,18 +63,52 @@
     <div class="parallax-section">
       <div class="parallax-content">
         <p class="paragraph mt-2 ml-1 mr-1" data-aos="fade-up" data-aos-duration="3000">
-          <b>Our Mission </b>is to excel as a premier Cambridge English Assessment preparation center in Sri Lanka. We are dedicated to providing an exceptional learning experience, fostering language proficiency, critical thinking, and global awareness. Through innovative teaching and a commitment to student success, we aim to be the preferred choice for effective Cambridge English Assessment preparation, making a lasting impact on our students' academic and personal growth.
+            <b>Our Vision </b>To be Sri Lanka’s leading Cambridge English Assessment Preparation Centre, fostering excellence in language proficiency and academic success while transforming learners into confident, competent, and globally competitive individuals through innovative teaching and learning.
         </p>
         <br>
 
         <div class="content">
           <p class="paragraph mt-2 ml-1 mr-1" data-aos="fade-up" data-aos-duration="3000">
-            <b>Our Vision </b>is to lead as the top Cambridge English Assessment preparation center in Sri Lanka, dedicated to fostering excellence in language proficiency and academic success. We aim to provide an inspiring learning environment, utilizing innovative teaching methods and resources to empower students for success in a globalized world.
+            <b>Our Mission </b>To deliver high-quality Cambridge English Assessment preparation through innovative teaching methodologies, learner-centred approaches, and an inspiring learning environment. We are committed to transforming learners by developing their language proficiency, critical thinking, communication skills, confidence, and global awareness, empowering them to achieve academic excellence, personal growth, and success in an increasingly interconnected world.
           </p>
         </div>
       </div>
     </div>
     
+    <!-- CORE VALUES -->
+    <section id="corevalues-section" class="cvp" aria-labelledby="corevalues-heading">
+      <header class="cvp-hero" data-aos="fade-up">
+        <!-- <p class="cvp-eyebrow">Cambridge College of British English</p> -->
+        <h2 id="corevalues-heading" class="cvp-title">Our <span >Core Values</span></h2>
+        <p class="cvp-intro">
+          Four values, one name. Each letter of CCBE stands for a promise we make to every student.
+        </p>
+
+        <div class="cvp-letters" aria-hidden="true">
+          <span v-for="(v, i) in coreValues" :key="'l' + i" class="cvp-letter">
+            {{ v.title.charAt(0) }}
+          </span>
+        </div>
+      </header>
+
+      <div class="cvp-grid">
+        <div
+          v-for="(v, i) in coreValues"
+          :key="v.title"
+          data-aos="fade-up"
+          :data-aos-delay="i * 100"
+        >
+          <article class="cvp-card">
+            <span class="cvp-badge" aria-hidden="true">{{ v.title.charAt(0) }}</span>
+            <div>
+              <h3 class="cvp-name">{{ v.title }}</h3>
+              <p class="cvp-desc">{{ v.description }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <div class="container">
       <div class="divider"></div>
       <br>
@@ -358,6 +392,24 @@ export default {
         },
       ],
       selectedOffice: null,
+      coreValues: [
+        {
+          title: "Competence",
+          description: "We are committed to developing strong skills, knowledge, and the ability to perform effectively in both academic and real-world contexts. Competence, in our philosophy, goes beyond technical mastery—it involves clarity of understanding, discipline, and continuous improvement.",
+        },
+        {
+          title: "Confidence",
+          description: "We believe confidence is essential for meaningful communication and personal growth. Our goal is to nurture students who trust their abilities, express themselves clearly, and face challenges with a positive mindset.",
+        },
+        {
+          title: "Benevolence",
+          description: "We foster a learning environment rooted in kindness, respect, and genuine care for others. Benevolence means creating a supportive community where every student feels valued, encouraged, and empowered to succeed.",
+        },
+        {
+          title: "Excellence",
+          description: "We are dedicated to achieving the highest standards in education, continuously striving for outstanding results and quality in all that we do. Excellence is not a one-time achievement but an ongoing journey of growth, commitment, and refinement.",
+        },
+      ],
     }
   }
 }
@@ -876,6 +928,113 @@ export default {
   background: #FF5F15;
   color: #fff;
   border-color: #FF5F15;
+}
+
+/* ===== Core Values ===== */
+.cvp {
+  padding: 64px 20px 56px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff6d6 100%);
+}
+.cvp-hero {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.cvp-eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b4561c;
+}
+.cvp-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #fbb700;
+}
+.cvp-title span { color: #ff5f15; }
+.cvp-intro {
+  margin: 14px auto 28px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555;
+}
+.cvp-letters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.cvp-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #fbb700, #ff5f15);
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(255, 95, 21, 0.25);
+}
+.cvp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.cvp-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 32px 28px;
+  background: #fff;
+  border: 1px solid #f6e4b0;
+  border-top: 5px solid #fbb700;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(17, 17, 17, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.cvp-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff5f15;
+  box-shadow: 0 18px 36px rgba(255, 95, 21, 0.18);
+}
+.cvp-badge {
+  flex: 0 0 auto;
+  font-size: 4.5rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: #ff5f15;
+}
+.cvp-name {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #111;
+}
+.cvp-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #555;
+}
+@media (max-width: 800px) {
+  .cvp-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .cvp-letter { width: 52px; height: 52px; font-size: 1.6rem; }
+  .cvp-card { flex-direction: column; gap: 12px; padding: 26px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cvp-card { transition: none; }
+  .cvp-card:hover { transform: none; }
 }
 
 /* Animations */

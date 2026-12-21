@@ -393,7 +393,7 @@
   </section>
 
   <!-- 3. CORE VALUES marquee (before testimonials) -->
-  <section id="corevalues-section" class="hm-section is-cream" aria-labelledby="corevalues-heading">
+  <!-- <section id="corevalues-section" class="hm-section is-cream" aria-labelledby="corevalues-heading">
     <span class="hm-glow hm-glow-a" aria-hidden="true"></span>
     <span class="hm-glow hm-glow-b" aria-hidden="true"></span>
 
@@ -449,7 +449,7 @@
     <div class="hm-actions">
       <a href="/corevalues" class="hm-btn">See all core values</a>
     </div>
-  </section>
+  </section> -->
 
   <!-- 4. STUDENT TESTIMONIALS marquee -->
   <section id="testimonials-section" class="hm-section is-dark" aria-labelledby="testimonials-heading">
