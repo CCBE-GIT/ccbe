@@ -10,6 +10,7 @@ const NewsEventPage  = () => import(/* webpackChunkName: "pages"   */ '../compon
 const CareersPage    = () => import(/* webpackChunkName: "pages"   */ '../components/CareersPage.vue')
 const GalleryPage    = () => import(/* webpackChunkName: "pages"   */ '../components/GalleryPage.vue')
 const PrivacyPolicy  = () => import(/* webpackChunkName: "pages"   */ '../components/PrivacyPolicy.vue')
+const Partnership    = () => import(/* webpackChunkName: "pages"   */ '../components/Partnership.vue')
 
 // ── Courses ───────────────────────────────────────────────────────────────
 const PreschoolPage          = () => import(/* webpackChunkName: "courses" */ '../components/courses/PreschoolPage.vue')
@@ -99,6 +100,14 @@ const routes = [
       title: 'Gallery | CCBE',
       description: 'Browse photos and highlights from CCBE events, student activities, award ceremonies, and community programmes across all our branches.',
       canonical: `${BASE_URL}/gallery`
+    }
+  },
+  {
+    path: '/partnership', name: 'Partnership', component: Partnership,
+    meta: {
+      title: 'Our Partnerships | CCBE',
+      description: 'See the organisations behind CCBE\'s exams and qualifications, including Cambridge, Linguaskill, Trinity College London, LCME and TVEC.',
+      canonical: `${BASE_URL}/partnership`
     }
   },
   {

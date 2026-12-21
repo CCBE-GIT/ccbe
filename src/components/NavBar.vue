@@ -195,6 +195,7 @@ export default {
                 { text: "Home", link: "/", icon: "home" },
                 { text: "Our Programmes", link: "/courses", icon: "school" },
                 { text: "About Us", link: "/about", icon: "info" },
+                { text: "Partnership", link: "/partnership", icon: "handshake" },
                 { text: "News & Events", link: "/news", icon: "newspaper" },
                 { text: "Careers", link: "/careers", icon: "work" },
                 { text: "Contact", link: "/contact", icon: "phone" },
@@ -820,6 +821,7 @@ body {
 .cc-drawer__item:nth-child(6) { animation-delay: .35s; }
 .cc-drawer__item:nth-child(7) { animation-delay: .40s; }
 .cc-drawer__item:nth-child(8) { animation-delay: .45s; }
+.cc-drawer__item:nth-child(9) { animation-delay: .50s; }
 
 @keyframes ccSlideIn {
     to { opacity: 1; transform: translateX(0); }
@@ -919,6 +921,12 @@ body {
 }
 @media (min-width: 1600px) and (max-width: 1799px) {
     .cc-ghost { padding: 10px 12px; font-size: .84rem; }
+}
+
+/* Extra room for the Partnership link on smaller desktops */
+@media (min-width: 1500px) and (max-width: 1599px) {
+    .cc-link { padding: 10px 6px; font-size: .78rem; }
+    .cc-btn .material-icons { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
