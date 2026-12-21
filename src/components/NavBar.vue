@@ -929,6 +929,24 @@ body {
     .cc-btn .material-icons { display: none; }
 }
 
+/* Laptops: everything on one row */
+@media (min-width: 1260px) and (max-width: 1499px) {
+    .cc-nav__bar { gap: 10px; padding: 10px 16px; }
+    .cc-links { display: flex; }
+    .cc-actions { display: flex; gap: 4px; }
+    .cc-burger { display: none; }
+
+    .cc-brand { gap: 8px; }
+    .cc-brand__logo { width: 76px; height: 58px; }
+    .cc-brand__text { padding-left: 8px; }
+    .cc-brand__sub { display: none; }
+
+    .cc-links__list { gap: 0; }
+    .cc-link { padding: 8px 6px; font-size: .76rem; }
+    .cc-divider { margin: 0; }
+    .cc-btn { padding: 8px 12px; font-size: .72rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cc-nav *, .cc-drawer { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
