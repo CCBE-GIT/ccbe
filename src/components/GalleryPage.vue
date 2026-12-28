@@ -508,6 +508,36 @@ export default {
 
       groups: [
       {
+          groupKey: 'christmas-celebration',
+          groupLabel: "CHRISTMAS CELEBRATION 2026", 
+          categoryKey: 'events',
+          categoryLabel: 'Events',
+          year: '2026',
+          icon: 'mdi-pine-tree',
+          items: [
+            { id: 1201, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr24.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1202, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr26.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1203, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr25.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1204, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr2.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1205, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr23.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1206, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr20.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1207, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr18.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1208, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr19.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1209, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr7.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1210, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr17.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1211, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr21.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1212, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr16.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1213, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr8.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1214, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr11.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1215, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr10.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1216, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr6.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1217, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr5.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1218, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr9.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1219, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr14.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+            { id: 1220, src: 'https://ik.imagekit.io/kp5tixhur/Christmas%20Celebration%202026/cchr12.jpg', title: "CHRISTMAS CELEBRATION 2026", category: 'Events', year: 'Dec 2026' },
+          ]
+      },
+      {
           groupKey: 'ccbe-kandy',
           groupLabel: "CCBE KANDY – GRAND OPENING CEREMONY",
           categoryKey: 'events',
