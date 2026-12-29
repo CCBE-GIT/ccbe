@@ -64,7 +64,7 @@
 
   <div class="hero-snow-wrap">
     <CaroselPage></CaroselPage>
-    <canvas ref="snowCanvas" class="hero-snow" aria-hidden="true"></canvas>
+    <!-- <canvas ref="snowCanvas" class="hero-snow" aria-hidden="true"></canvas> -->
   </div>
 
   <!-- Logo Section -->

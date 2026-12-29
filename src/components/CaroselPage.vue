@@ -8,6 +8,13 @@
     @focusin="pauseAutoPlay"
     @focusout="startAutoPlay"
   >
+    <!-- New Year falling effect -->
+    <div class="festive" aria-hidden="true">
+      <span v-for="p in festive" :key="p.id" class="piece" :style="p.style">
+        <i :class="p.type"></i>
+      </span>
+    </div>
+
     <!-- Award badges -->
     <div class="badges">
       <a
@@ -101,6 +108,33 @@
 </template>
 
 <script>
+function makeFestivePieces(count) {
+  const types = [
+    'confetti', 'star', 'spark', 'streamer', 'ribbon', 'confetti',
+    'star', 'balloon', 'spark', 'streamer', 'ribbon', 'popper'
+  ];
+  const colors = ['#ffd700', '#ffe98a', '#ff6b35', '#ff4d8d', '#38d9ff', '#8cff66'];
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  return Array.from({ length: count }, (_, id) => {
+    const type = types[id % types.length];
+    const gold = type === 'confetti' || type === 'star';
+
+    return {
+      id,
+      type,
+      style: {
+        left: `${rand(0, 100)}%`,
+        '--c': colors[Math.floor(rand(0, gold ? 3 : colors.length))],
+        '--duration': `${rand(7, 13)}s`,
+        '--delay': `${-rand(0, 13)}s`,
+        '--drift': `${rand(-60, 60)}px`,
+        '--scale': rand(0.7, 1.2)
+      }
+    };
+  });
+}
+
 export default {
   name: 'CarouselPage',
   data() {
@@ -110,6 +144,7 @@ export default {
       INTERVAL: 8000,
       cycle: 0, // restarts the progress bar whenever autoplay restarts
       touchStartX: 0,
+      festive: makeFestivePieces(36),
       items: [
         {
           src: 'https://ik.imagekit.io/a56urydbh7/PXL_202.jpg?updatedAt=1743228744356',
@@ -267,6 +302,110 @@ export default {
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+
+/* ===== NEW YEAR EFFECT ===== */
+.festive {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+.piece {
+  position: absolute;
+  top: -40px;
+  animation: festive-fall var(--duration) linear var(--delay) infinite;
+}
+.piece i {
+  display: block;
+  scale: var(--scale);
+}
+.confetti {
+  width: 8px;
+  height: 14px;
+  background: var(--c);
+  animation: festive-flip 2.4s linear infinite;
+}
+.star {
+  width: 18px;
+  height: 18px;
+  background: var(--c);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: festive-twinkle 1.6s ease-in-out infinite;
+}
+.spark {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow:
+    0 -10px var(--c), 0 10px var(--c), -10px 0 var(--c), 10px 0 var(--c),
+    7px 7px var(--c), -7px 7px var(--c), 7px -7px var(--c), -7px -7px var(--c);
+  animation: festive-twinkle 1.2s ease-in-out infinite;
+}
+.streamer {
+  width: 14px;
+  height: 44px;
+  background: var(--c);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 44'%3E%3Cpath d='M7 2C16 9-2 15 7 22S-2 35 7 42' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 44'%3E%3Cpath d='M7 2C16 9-2 15 7 22S-2 35 7 42' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: festive-sway 2s ease-in-out infinite alternate;
+}
+.balloon {
+  position: relative;
+  width: 24px;
+  height: 30px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 8%, var(--c) 40%);
+  animation: festive-sway 3s ease-in-out infinite alternate;
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.ribbon {
+  width: 10px;
+  height: 36px;
+  background: linear-gradient(var(--c), #ffd700, var(--c));
+  clip-path: polygon(0 0, 100% 8%, 55% 30%, 100% 55%, 70% 80%, 100% 100%, 50% 90%, 0 100%, 25% 75%, 0 52%, 45% 30%);
+  animation: festive-flip 3.2s linear infinite;
+}
+.popper {
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  animation: festive-sway 2.4s ease-in-out infinite alternate;
+}
+.popper::before {
+  content: "🎉";
+}
+
+@keyframes festive-fall {
+  to { transform: translate(var(--drift), calc(100cqh + 80px)); }
+}
+@keyframes festive-flip {
+  to { transform: rotateX(360deg) rotateZ(360deg); }
+}
+@keyframes festive-twinkle {
+  50% { opacity: 0.3; transform: scale(0.6) rotate(45deg); }
+}
+@keyframes festive-sway {
+  from { transform: rotate(-20deg); }
+  to   { transform: rotate(20deg); }
+}
+@media (max-width: 768px) {
+  .piece:nth-child(3n + 1) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive { display: none; }
 }
 
 /* ===== SLIDES (crossfade) ===== */
