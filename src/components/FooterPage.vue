@@ -68,22 +68,23 @@
                         </div>
                     </div>
 
-                    <!-- Logos -->
-                    <div class="logos-container">
-                        <div class="logos-grid">
-                            <div class="logo-item">
-                                <img :src="logo" alt="CCBE Company Logo" width="200" height="150" />
-                            </div>
-                            <div class="logo-item">
-                                <img :src="lable1" class="responsive-logo" alt="Cambridge English Qualifications Logo" width="200" height="150" />
-                            </div>
-                            <div class="logo-item">
-                                <img :src="lable2" class="responsive-logo" alt="IELTS Logo" width="200" height="150" />
-                            </div>
-                            <div class="logo-item">
-                                <img :src="lable3" class="responsive-logo" alt="Cambridge English School Logo" width="200" height="150" />
-                            </div>
-                        </div>
+                    
+                </div>
+
+                <!-- Logos -->
+                <div class="logos-container">
+                    <div class="logos-track">
+                        <!-- Two identical groups make the loop seamless -->
+                        <ul
+                            v-for="copy in 2"
+                            :key="copy"
+                            class="logos-group"
+                            :aria-hidden="copy === 2 ? 'true' : undefined"
+                        >
+                            <li v-for="logo in logos" :key="logo.alt" class="logo-item">
+                                <img :src="logo.src" :alt="logo.alt" />
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
@@ -310,10 +311,17 @@ export default {
     name: 'FooterPage',
     data() {
         return {
-            logo: require('@/assets/Logo.png'),
-            lable1: require('@/assets/WEP.png'),
-            lable2: "https://ik.imagekit.io/u3wbiya66/IELTS.png",
-            lable3: require('@/assets/CES.png'),
+            // logo: require('@/assets/Logo.png'),
+            logos: [
+                { src: require('@/assets/WEP.png'), alt: 'Cambridge English Qualifications' },
+                { src: 'https://ik.imagekit.io/u3wbiya66/IELTS.png', alt: 'IELTS' },
+                { src: require('@/assets/partners/BC.png'), alt: 'British Council' },
+                { src: require('@/assets/CES.png'), alt: 'Cambridge English School' },
+                { src: require('@/assets/partners/Cambridge.png'), alt: 'Cambridge' },
+                { src: require('@/assets/partners/lcme1.jpg'), alt: 'LCME' },
+                { src: require('@/assets/partners/Linguaskill.png'), alt: 'Linguaskill' },
+                { src: require('@/assets/partners/Trinity.jpg'), alt: 'Trinity' },
+            ],
             currentYear: new Date().getFullYear(),
             icons: [
                 {
@@ -514,41 +522,51 @@ export default {
 }
 .social-btn img { width: 24px; height: 24px; display: block; }
 
-/* ══ Logos ════════════════════════════════════════════ */
+/* ══ Logos (marquee) ══════════════════════════════════ */
 .logos-container {
     width: 100%;
-    padding: 20px;
-    background: #FFFDF8;
+    overflow: hidden;
+    padding: 20px 0;
+    background: #FFFFFF;
     border: 1px solid #FCE7B2;
     border-radius: 20px;
     box-shadow: 0 8px 24px rgba(58, 51, 46, 0.06);
 }
 
-.logos-grid {
+.logos-track {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    width: max-content;
+    animation: logo-marquee 30s linear infinite;
+}
+
+.logos-container:hover .logos-track { animation-play-state: paused; }
+
+.logos-group {
+    display: flex;
+    flex-shrink: 0;
     align-items: center;
-    gap: 24px 40px;
+    gap: 48px;
+    padding-right: 48px; /* must match gap */
+    list-style: none;
 }
 
 .logo-item {
-    flex: 0 0 auto;
+    flex: 0 0 160px;
+    height: 90px;
     display: flex;
     align-items: center;
     justify-content: center;
-    text-align: center;
 }
 
-.logo-item img { max-height: 100px; width: auto; }
-
-.responsive-logo {
+.logo-item img {
     max-width: 100%;
-    height: auto;
-    margin: 0 auto;
-    display: block;
-    padding: 5px;
-    max-height: 100px;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+@keyframes logo-marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
 }
 
 /* ══ Bottom bar ═══════════════════════════════════════ */
@@ -695,15 +713,8 @@ export default {
 }
 
 @media (max-width: 768px) {
-    .logos-grid {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .logo-item {
-        width: 100%;
-        max-width: 250px;
-    }
+    .logos-group { gap: 32px; padding-right: 32px; }
+    .logo-item { flex-basis: 120px; height: 70px; }
 
     .modal {
         width: 95%;
@@ -726,5 +737,9 @@ export default {
     .btn { transition: none; }
     .hotline-btn:hover,
     .social-btn:hover { transform: none; }
+
+    .logos-track { animation: none; width: 100%; }
+    .logos-group { width: 100%; flex-wrap: wrap; justify-content: center; }
+    .logos-group[aria-hidden="true"] { display: none; }
 }
 </style>
