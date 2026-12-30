@@ -59,6 +59,19 @@
           <p class="pt-role">{{ p.role }}</p>
           <p class="pt-desc">{{ p.about }}</p>
           <p class="pt-desc">{{ p.description }}</p>
+
+          <!-- TVEC Branch Registrations -->
+          <div v-if="p.registrations" class="pt-registrations">
+            <h3>{{ p.registrationTitle }}</h3>
+
+            <ul>
+              <li v-for="registration in p.registrations" :key="registration">
+                <span class="pt-reg-icon">✓</span>
+                {{ registration }}
+              </li>
+            </ul>
+          </div>
+
           <ul class="pt-points">
             <li v-for="point in p.points" :key="point">{{ point }}</li>
           </ul>
@@ -217,13 +230,23 @@ export default {
         },
         {
           id: "tvec",
-          about: "Established under Act No. 20 of 1990, it guides policy and quality in Sri Lanka's tertiary and vocational education.",
+          about:
+            "Established under Act No. 20 of 1990, it guides policy and quality in Sri Lanka's tertiary and vocational education.",
           name: "Tertiary and Vocational Education Commission",
-          //logo: require("@/assets/partners/TVEC.png"),
+          // logo: require("@/assets/partners/TVEC.png"),
           role: "TVEC Approved - Sri Lanka",
           description:
-            "TVEC is the Sri Lankan commission for the tertiary and vocational education sector.",
-          points: ["National education body", "Sri Lanka"],
+            "TVEC (Tertiary and Vocational Education Commission) is the national regulatory body responsible for overseeing and maintaining quality standards in Sri Lanka's tertiary and vocational education sector. CCBE is a TVEC-approved institution, with registered branches across Sri Lanka.",
+          registrationTitle: "TVEC Registration Numbers",
+          registrations: [
+            "Horana Branch - P03/0192",
+            "Galle Branch - P04/0235",
+            "Piliyandala Branch - P01/1320",
+            "Matara Branch - P05/0154",
+            "Kalutara Branch - P03/0193",
+            "Ambalangoda Branch - P04/0236",
+          ],
+          points: ["National Education Body", "Sri Lanka"],
         },
       ],
     };
@@ -337,7 +360,46 @@ export default {
   background: #fff3d6;
   border-radius: 999px;
 }
+/* TVEC Registration Details */
+.pt-registrations {
+  margin: 24px 0;
+  padding: 24px;
+  background: #f3f5ff;
+  border-left: 4px solid #223a9e;
+  border-radius: 12px;
+}
 
+.pt-registrations h3 {
+  margin-bottom: 16px;
+  color: #223a9e;
+  font-size: 1.1rem;
+}
+
+.pt-registrations ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pt-registrations li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.pt-reg-icon {
+  color: #223a9e;
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .pt-registrations ul {
+    grid-template-columns: 1fr;
+  }
+}
 /* Content sections */
 .pt-block { max-width: 1100px; margin: 0 auto; padding: 64px 20px 0; }
 .pt-heading {
